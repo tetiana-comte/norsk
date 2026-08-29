@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f5f2;
+  color: #1e1e1e;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tabs button {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tabs button.active {
+  background: #1e1e1e;
+  color: #fff;
+  border-color: #1e1e1e;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e2e0da;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+.hint.small {
+  font-size: 0.8rem;
+  margin: 0.25rem 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stack.row {
+  flex-direction: row;
+  align-items: center;
+}
+
+textarea,
+input {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #cfcbc2;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.stack.row input:first-child {
+  flex: 1;
+}
+
+button {
+  font: inherit;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: #1e1e1e;
+  color: #fff;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.error {
+  color: #b3261e;
+}
+
+.explanation {
+  margin-top: 1.25rem;
+  line-height: 1.55;
+}
+
+.explanation h1,
+.explanation h2,
+.explanation h3 {
+  font-size: 1.05rem;
+}
+
+.exercise {
+  border: 1px solid #e2e0da;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: #eeece5;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  color: #555;
+}
+
+.exercise-index {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.instruction {
+  margin: 0.2rem 0;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.exercise-text {
+  font-size: 1.05rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+input.correct {
+  border-color: #2e7d32;
+  background: #f1f8f1;
+}
+
+input.incorrect {
+  border-color: #b3261e;
+  background: #fdf1f0;
+}
+
+.feedback {
+  font-size: 0.88rem;
+  margin: 0.5rem 0 0;
+}
+
+.feedback.ok {
+  color: #2e7d32;
+}
+
+.feedback.bad {
+  color: #b3261e;
+}
