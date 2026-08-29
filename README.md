@@ -15,8 +15,12 @@ answers, explains mistakes in Ukrainian).
   `/exercises`, `/check`) as Netlify Functions, for deploying to Netlify.
   Both `server/` and `netlify/functions/` call the same request logic in
   `server/src/grammarLogic.ts`, so there's one place to change the prompts.
-- No database yet — Phase 1 has no state to persist. Later phases (vocab
-  progress, spaced repetition) will add `localStorage` or a local SQLite file.
+- **Database**: [Netlify DB](https://docs.netlify.com/build/data-and-storage/netlify-database/) —
+  a Postgres database (Neon under the hood) provisioned per-site through the
+  Netlify CLI/dashboard, reachable from `netlify/functions/` via
+  `@netlify/database`. Phase 1 doesn't use it yet (nothing to persist); it's
+  wired up ahead of Phase 2 (vocab/exercise progress). `netlify/functions/db-health.ts`
+  is a minimal connectivity check at `/api/db-health`.
 
 ## Setup
 
@@ -66,14 +70,36 @@ frontend already calls.
    with the Netlify CLI). `netlify.toml` already sets the build command
    (`npm run build:client`), publish directory (`client/dist`), and functions
    directory (`netlify/functions`) — no manual build settings needed.
-2. Add your Anthropic API key as a Netlify environment variable:
-   **Site settings → Environment variables → `ANTHROPIC_API_KEY`**.
-3. Deploy. Netlify builds the static client and bundles the three functions
-   automatically.
 
-To test the Netlify setup locally before deploying, install the Netlify CLI
-and run `netlify dev` from the repo root (it reads `netlify.toml`, builds the
-client, and serves the functions on the same origin).
+2. Set your Anthropic API key. From your machine, with the [Netlify
+   CLI](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/)
+   installed and linked to the site (`netlify link`):
+
+   ```bash
+   netlify env:set ANTHROPIC_API_KEY "sk-ant-..."
+   ```
+
+   (or Site settings → Environment variables → add `ANTHROPIC_API_KEY` in the
+   dashboard — same result, no CLI required).
+
+3. Provision the database, from the same linked repo:
+
+   ```bash
+   netlify database init
+   ```
+
+   This provisions a Postgres database (Neon) for the site and sets
+   `NETLIFY_DB_URL` automatically — nothing to copy into `.env` yourself.
+   Once it's set up, `GET /api/db-health` should return `{ "connected": true }`
+   on the deployed site.
+
+4. Deploy (push to the connected branch, or `netlify deploy --prod`).
+   Netlify builds the static client and bundles the functions automatically.
+
+To test the Netlify setup locally before deploying, run `netlify dev` from
+the repo root — it reads `netlify.toml`, builds the client, serves the
+functions, and (per Netlify's docs) spins up an ephemeral local Postgres
+instance so `/api/db-health` works locally too.
 
 ## API
 
@@ -83,3 +109,5 @@ client, and serves the functions on the same origin).
   fill-in-the-blank, correct-the-error and transform-the-sentence exercises.
 - `POST /api/grammar/check { items: [{ exercise, userAnswer }] }` →
   `{ results }` — per-exercise correctness and Ukrainian feedback.
+- `GET /api/db-health` → `{ connected: boolean }` — Netlify Functions only;
+  confirms the database connection works.
